@@ -1,0 +1,27 @@
+{
+  "caption_review_start": {
+    "prefix": "caption_review_start",
+    "body": "caption_review_start()",
+    "description": "Caption Review \u00b7 Track outstanding subtitle corrections and return a corrected track for listening approval."
+  },
+  "caption_review_step": {
+    "prefix": "caption_review_step",
+    "body": "caption_review_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Caption Review \u00b7 Track outstanding subtitle corrections and return a corrected track for listening approval."
+  },
+  "caption_review_command": {
+    "prefix": "caption_review_command",
+    "body": "caption_review_command(${1:snapshot})",
+    "description": "Caption Review \u00b7 Track outstanding subtitle corrections and return a corrected track for listening approval."
+  },
+  "caption_review_replay": {
+    "prefix": "caption_review_replay",
+    "body": "caption_review_replay(${1:events}, ${2:values})",
+    "description": "Caption Review \u00b7 Track outstanding subtitle corrections and return a corrected track for listening approval."
+  },
+  "Import caption_review": {
+    "prefix": "use_caption_review",
+    "body": "use vendor::caption_review::caption_review;",
+    "description": "Import the installed Caption Review module"
+  }
+}

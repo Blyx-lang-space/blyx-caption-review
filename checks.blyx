@@ -1,0 +1,39 @@
+use std::cli;
+use vendor::caption_review::caption_review;
+
+fn main() {
+    let mut state = caption_review_start();
+    state = caption_review_step(state, "report", 5.0);
+    println!(caption_review_command(state));
+    state = caption_review_step(state, "correct", 2.0);
+    println!(caption_review_command(state));
+    state = caption_review_step(state, "correct", 3.0);
+    println!(caption_review_command(state));
+    state = caption_review_step(state, "report", 1.0);
+    println!(caption_review_command(state));
+    state = caption_review_step(state, "correct", 1.0);
+    println!(caption_review_command(state));
+    state = caption_review_step(state, "approve", 0.0);
+    println!(caption_review_command(state));
+    println!(len(caption_review_step([], "bad", 0.0)));
+    println!(caption_review_command(caption_review_step(caption_review_start(), "unrecognized", 0.0)));
+    println!(len(caption_review_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "report");
+    events = args_push(events, "correct");
+    events = args_push(events, "correct");
+    events = args_push(events, "report");
+    events = args_push(events, "correct");
+    events = args_push(events, "approve");
+    println!(caption_review_command(caption_review_replay(events, [5, 2, 3, 1, 1, 0])));
+    let branch_0 = caption_review_step([0, 0, 0], "report", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && caption_review_command(branch_0) == "queue_fixes");
+    let branch_1 = caption_review_step([1, 2, 0], "correct", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && caption_review_command(branch_1) == "record_fixes");
+    let branch_2 = caption_review_step([1, 0, 0], "correct", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && caption_review_command(branch_2) == "request_listen");
+    let branch_3 = caption_review_step([2, 0, 0], "report", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && caption_review_command(branch_3) == "queue_fixes");
+    let branch_4 = caption_review_step([2, 0, 0], "approve", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && caption_review_command(branch_4) == "deliver_track");
+}
