@@ -2,7 +2,7 @@
   "name": "blyx-caption-review",
   "displayName": "Caption Review for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Track outstanding subtitle corrections and return a corrected track for listening approval.",
   "license": "MIT",
   "engines": {
