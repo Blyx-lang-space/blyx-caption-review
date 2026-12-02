@@ -1,0 +1,61 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use caption_review;
+
+pub fn caption_review_verify_install() -> i64 {
+    let mut state = caption_review_start();
+    state = caption_review_step(state, "report", 5.0);
+    if (caption_review_command(state)) != "queue_fixes" { return 1; }
+    state = caption_review_step(state, "correct", 2.0);
+    if (caption_review_command(state)) != "record_fixes" { return 2; }
+    state = caption_review_step(state, "correct", 3.0);
+    if (caption_review_command(state)) != "request_listen" { return 3; }
+    state = caption_review_step(state, "report", 1.0);
+    if (caption_review_command(state)) != "queue_fixes" { return 4; }
+    state = caption_review_step(state, "correct", 1.0);
+    if (caption_review_command(state)) != "request_listen" { return 5; }
+    state = caption_review_step(state, "approve", 0.0);
+    if (caption_review_command(state)) != "deliver_track" { return 6; }
+    if (len(caption_review_step([], "bad", 0.0))) != 0 { return 7; }
+    if (caption_review_command(caption_review_step(caption_review_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(caption_review_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "report");
+    events = args_push(events, "correct");
+    events = args_push(events, "correct");
+    events = args_push(events, "report");
+    events = args_push(events, "correct");
+    events = args_push(events, "approve");
+    if (caption_review_command(caption_review_replay(events, [5, 2, 3, 1, 1, 0]))) != "deliver_track" { return 10; }
+    let branch_0 = caption_review_step([0, 0, 0], "report", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && caption_review_command(branch_0) == "queue_fixes") != true { return 11; }
+    let branch_1 = caption_review_step([1, 2, 0], "correct", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && caption_review_command(branch_1) == "record_fixes") != true { return 12; }
+    let branch_2 = caption_review_step([1, 0, 0], "correct", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && caption_review_command(branch_2) == "request_listen") != true { return 13; }
+    let branch_3 = caption_review_step([2, 0, 0], "report", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && caption_review_command(branch_3) == "queue_fixes") != true { return 14; }
+    let branch_4 = caption_review_step([2, 0, 0], "approve", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && caption_review_command(branch_4) == "deliver_track") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn caption_review_check_name(code: i64) -> str {
+    if code == 1 { return "report 5.0: queue_fixes"; }
+    if code == 2 { return "correct 2.0: record_fixes"; }
+    if code == 3 { return "correct 3.0: request_listen"; }
+    if code == 4 { return "report 1.0: queue_fixes"; }
+    if code == 5 { return "correct 1.0: request_listen"; }
+    if code == 6 { return "approve 0.0: deliver_track"; }
+    if code == 7 { return "len(caption_review_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "caption_review_command(caption_review_step(caption_review_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(caption_review_replay(args_new(), [1]))"; }
+    if code == 10 { return "caption_review_command(caption_review_replay(events, [5, 2, 3, 1, 1, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && caption_review_command(branch_0) == \"queue_fixes\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && caption_review_command(branch_1) == \"record_fixes\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && caption_review_command(branch_2) == \"request_listen\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && caption_review_command(branch_3) == \"queue_fixes\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && caption_review_command(branch_4) == \"deliver_track\""; }
+    ""
+}
