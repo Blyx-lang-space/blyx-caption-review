@@ -1,0 +1,23 @@
+use std::cli;
+use caption_review;
+use batch;
+
+fn main() {
+    let first = caption_review_replay_chunk(caption_review_start(), args_push(args_push(args_new(), "report"), "unrecognized"), [5.0, 0]);
+    let checkpoint = caption_review_resume(first);
+    let tail = caption_review_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_push(args_new(), "correct"), "correct"), "report"), "correct"), "approve"), [2.0, 3.0, 1.0, 1.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || caption_review_command(checkpoint) != "queue_fixes" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 5.0 { process_exit(2); }
+    let expected = caption_review_replay(args_push(args_push(args_push(args_push(args_push(args_push(args_new(), "report"), "correct"), "correct"), "report"), "correct"), "approve"), [5.0, 2.0, 3.0, 1.0, 1.0, 0.0]);
+    let recovered = caption_review_resume(tail);
+    if len(recovered) != 3 || caption_review_command(recovered) != "deliver_track" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = caption_review_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || caption_review_command(caption_review_resume(empty)) != "queue_fixes" { process_exit(5); }
+    if at(caption_review_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(caption_review_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(caption_review_resume([0, 0, -1, 0, 0])) != 0 || len(caption_review_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = caption_review_replay_chunk(caption_review_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
